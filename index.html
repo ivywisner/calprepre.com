@@ -347,7 +347,7 @@
     @media (prefers-reduced-motion:reduce){.is-playing *{animation-duration:.01ms!important;animation-delay:0s!important}}
 
     /* ── Test Day (full-length timed practice exam, no phone) ── */
-    #testday{padding-top:24px}
+    #testday{padding-top:24px;overflow-x:clip}
     .td-console{position:relative;padding:12px 0 8px;display:grid;grid-template-columns:210px 1fr 230px;gap:44px;align-items:center}
     .td-label{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px}
     /* clock */
@@ -397,6 +397,7 @@
     /* confetti: the app's own celebration, kept small */
     .td-confetti{position:absolute;inset:-40px;pointer-events:none;overflow:visible;z-index:2}
     .td-confetti i{position:absolute;left:var(--x);top:var(--y);width:7px;height:11px;border-radius:2px;opacity:0;transform:translate(0,0) rotate(0)}
+    .td-confetti.done i,.td-confetti.done i::before{animation:none!important;opacity:0}
     .td-confetti i.sq{width:7px;height:7px;border-radius:50%}
     .td-confetti i.strip{width:4px;height:14px}
     .td-confetti i::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--c)}
@@ -1662,7 +1663,8 @@
     });
   }
   function play(){
-    reset(); aimConfetti(); void box.offsetWidth; box.classList.add('is-playing');
+    reset(); conf.classList.remove('done'); aimConfetti(); void box.offsetWidth; box.classList.add('is-playing');
+    timers.push(setTimeout(function(){ conf.classList.add('done'); }, 6800));
     if (reduce) { cells.forEach(function(c,i){ c.className = FLAGS.indexOf(i) >= 0 ? 'fl' : 'on'; }); clock.textContent = '0:41:17'; score.textContent = '93%'; score.style.color = '#22C55E'; box.querySelector('.td-score .fl').style.stroke = '#22C55E'; return; }
     var DUR = 2600, start = null, from = 10800, to = 2477;
     cells.forEach(function(c, i){ timers.push(setTimeout(function(){ c.className = FLAGS.indexOf(i) >= 0 ? 'fl' : 'on'; }, 100 + i * (DUR / N))); });
