@@ -7,7 +7,10 @@
   <meta name="description" content="Take our free 14-question California real estate practice test. Find your weak spots across all 7 DRE exam topics with this quick diagnostic quiz. No email required." />
   <meta property="og:title" content="Free California Real Estate Practice Test — CalPrep RE" />
   <meta property="og:description" content="Not sure where you stand? Take this free 14-question California real estate practice test and find out exactly which CA real estate exam topics need the most work." />
-  <meta property="og:image" content="https://calprepre.com/icon.png" />
+  <meta property="og:image" content="https://calprepre.com/calprep-re-california-real-estate-exam-prep-app.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="CalPrep RE – California Real Estate Exam Prep app" />
   <link rel="icon" href="icon.png" />
   <link rel="canonical" href="https://calprepre.com/quiz.html" />
   <!-- Google tag (gtag.js) -->
@@ -519,7 +522,7 @@
 
   <!-- ── Intro ── -->
   <div id="intro">
-    <img class="intro-bear" src="bear-waving.png" alt="CalPrep RE Bear" />
+    <img class="intro-bear" src="calprep-re-bear-mascot-waving.png" alt="CalPrep RE bear mascot waving – California real estate exam prep app" />
     <h1>Free CA Real Estate<br><span>Diagnostic Quiz</span></h1>
     <p>Not sure how ready you are for the California real estate exam? This free practice test is a 14-question diagnostic quiz that covers all 7 topics on the real exam and gives you an honest snapshot of where you currently stand.</p>
     <p>When you're done, you'll see a topic-by-topic breakdown so you know exactly where to focus your studying.</p>
@@ -558,7 +561,7 @@
     <div class="scorecard" id="scorecard">
       <div class="sc-brand">CalPrep <span>RE</span></div>
       <div class="sc-eyebrow">Free CA Diagnostic</div>
-      <img class="result-bear" src="bear-waving.png" alt="CalPrep RE Bear" id="resultBear" />
+      <img class="result-bear" src="calprep-re-bear-mascot-waving.png" alt="CalPrep RE bear mascot waving – California real estate exam prep app" id="resultBear" />
       <div class="score-display" id="scoreDisplay"></div>
       <div class="score-sub" id="scoreSub"></div>
       <div class="sc-tier" id="scTier"></div>
@@ -888,7 +891,7 @@
       const scoreEl = document.getElementById('scoreDisplay');
       scoreEl.className = `score-display ${passed ? 'high' : 'low'}`;
       document.getElementById('scoreSub').textContent = `${Math.round(pct * 100)}% correct`;
-      document.getElementById('resultBear').src = passed ? 'bear-celebrating.png' : 'bear-waving.png';
+      document.getElementById('resultBear').src = passed ? 'bear-celebrating.png' : 'calprep-re-bear-mascot-waving.png';
       const tierEl = document.getElementById('scTier');
       tierEl.classList.remove('stamp');
       tierEl.textContent = tierFor(score);
