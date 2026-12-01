@@ -15,7 +15,8 @@
   <meta name="twitter:title" content="CalPrep RE — The Best California Real Estate Exam Prep App" />
   <meta name="twitter:description" content="1,900+ California DRE practice questions, flashcards & timed exams. Built specifically for the CA real estate salesperson exam." />
   <meta name="twitter:image" content="https://calprepre.com/calprep-re-california-real-estate-exam-prep-app.png" />
-  <link rel="icon" href="icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="canonical" href="https://calprepre.com/" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-19ZK9BHVGW"></script>
@@ -89,27 +90,29 @@
 
     /* ── Hero ── */
     .hero {
-      background: linear-gradient(135deg, #72C8EA, #6B3FA8, #D96BA0, #F0A020);
-      padding: 80px 32px 100px;
-      text-align: center;
+      background: linear-gradient(135deg, #4A9FD0 0%, #5A37A3 36%, #BF5890 70%, #E6962A 100%);
+      padding: 72px 32px 84px;
       position: relative;
       overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
     }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(15,12,41,0.35);
+    .hero-content {
+      position: relative; z-index: 1; max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
-    .hero-bear {
-      width: 140px;
-      height: 140px;
-      margin-bottom: 24px;
-      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.35));
-      border-radius: 50%;
-      background: rgba(255,255,255,0.90);
-      padding: 6px;
+    .hero-text { text-align: left; }
+    .hero-tile {
+      width: 280px; height: 280px; border-radius: 62px; overflow: hidden; justify-self: end;
+      box-shadow: 0 14px 28px rgba(15,12,41,0.28);
+    }
+    .hero-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 760px) {
+      .hero { padding: 56px 24px 64px; }
+      .hero-content { grid-template-columns: 1fr; gap: 32px; justify-items: center; }
+      .hero-text { text-align: center; order: 2; }
+      .hero-tile { order: 1; width: 168px; height: 168px; border-radius: 38px; justify-self: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-btns { justify-content: center; }
     }
     .hero h1 {
       font-size: clamp(32px, 6vw, 52px);
@@ -121,17 +124,14 @@
     .hero h1 span { color: #FFD166; }
     .hero p {
       font-size: clamp(16px, 2.5vw, 20px);
-      color: rgba(255,255,255,0.85);
+      color: rgba(255,255,255,0.88);
       line-height: 1.6;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
     }
     .hero-btns {
       display: flex;
       gap: 14px;
-      justify-content: center;
       flex-wrap: wrap;
     }
     .btn-primary {
@@ -333,7 +333,9 @@
 
     /* ── quiet feature list ── */
     .feat-list{list-style:none}
-    .feat-list li{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08)}
+    .feat-list li{display:flex;gap:16px;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+    .feat-list li.visible{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.feat-list li{opacity:1;transform:none;transition:none}}
     .feat-list li:first-child{border-top:none;padding-top:0}
     .feat-badge{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
     .feat-badge svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -894,7 +896,7 @@
   <!-- Nav -->
   <nav>
     <a class="nav-brand" href="/">
-      <img class="nav-icon" src="icon.png" alt="CalPrep RE" />
+      <img class="nav-icon" src="calprep-re-icon-72.png" alt="CalPrep RE" width="36" height="36" />
       <span class="nav-name">CalPrep <span>RE</span></span>
     </a>
     <div class="nav-links">
@@ -923,16 +925,18 @@
   <!-- Hero -->
   <div class="hero">
     <div class="hero-content">
-      <img class="hero-bear" src="icon.png" alt="CalPrep RE app icon – bear studying for the California real estate exam" width="1254" height="1254" />
-      <h1>Pass Your <span>CA Real Estate</span> Exam on the First Try</h1>
-      <p>CalPrep RE was built specifically for the California DRE salesperson exam — not a watered-down national app with CA content tacked on.</p>
-      <div class="hero-btns">
-        <a class="btn-primary" href="https://apps.apple.com/us/app/calprep-re/id6763944279" target="_blank">
-          ⬇ Download on the App Store
-        </a>
-        <a class="btn-secondary" href="quiz.html">🎯 Take a Free Practice Test</a>
+      <div class="hero-text">
+        <h1>Pass Your <span>CA Real Estate</span> Exam on the First Try</h1>
+        <p>CalPrep RE was built specifically for the California DRE salesperson exam — not a watered-down national app with CA content tacked on.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="https://apps.apple.com/us/app/calprep-re/id6763944279" target="_blank">
+            ⬇ Download on the App Store
+          </a>
+          <a class="btn-secondary" href="quiz.html">🎯 Take a Free Practice Test</a>
+        </div>
+        <p class="hero-note">Free to start · No credit card required · iOS</p>
       </div>
-      <p class="hero-note">Free to start · No credit card required · iOS</p>
+      <div class="hero-tile"><img src="calprep-re-icon-560.jpg" alt="CalPrep RE app icon – bear studying for the California real estate exam" width="280" height="280" /></div>
     </div>
   </div>
 
@@ -1347,10 +1351,25 @@
   var phone = document.querySelector('[data-vig]');
   // watch the phone's AREA (not the phone, which starts hidden and offset) so the entrance reliably fires
   var area = phone.closest('.feat-phone-wrap') || phone;
+  var playStart = 0;
   var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ phone.classList.add('is-playing'); area.classList.add('is-playing'); io.unobserve(e.target); } });
+    entries.forEach(function(e){ if(e.isIntersecting){ playStart = performance.now(); phone.classList.add('is-playing'); area.classList.add('is-playing'); io.unobserve(e.target); } });
   }, {threshold:.25});
   io.observe(area);
+  var rows = document.querySelectorAll('.feat-list li');
+  var rio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e, i){
+      if(!e.isIntersecting) return;
+      // rows beside the phone wait for it to land, whichever observer fires first
+      var ar = area.getBoundingClientRect();
+      var phoneInView = ar.bottom > 0 && ar.top < innerHeight;
+      var sincePhone = playStart ? (performance.now() - playStart) : (phoneInView ? 0 : 9999);
+      var wait = Math.max(0, 900 - sincePhone) + i * 150;
+      setTimeout(function(){ e.target.classList.add('visible'); }, wait);
+      rio.unobserve(e.target);
+    });
+  }, {threshold:.15});
+  rows.forEach(function(r){ rio.observe(r); });
   phone.addEventListener('click', function(){
     phone.classList.remove('is-playing'); area.classList.remove('is-playing'); void phone.offsetWidth; phone.classList.add('is-playing'); area.classList.add('is-playing');
   });
